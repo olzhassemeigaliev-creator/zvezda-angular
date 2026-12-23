@@ -1,0 +1,54 @@
+.contacts-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.contacts-page__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.contacts-page__kicker {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5c3d02;
+  font-weight: 600;
+}
+
+.contacts-page__title {
+  margin: 10px 0 12px;
+  font-size: clamp(24px, 2.8vw, 34px);
+  max-width: 720px;
+}
+
+.contacts-page__copy,
+.contacts-page__mail {
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+
+.contacts-page__mail a {
+  color: #5c3d02;
+  font-weight: 600;
+}
+
+.contacts-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contacts-page__links a {
+  text-decoration: none;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

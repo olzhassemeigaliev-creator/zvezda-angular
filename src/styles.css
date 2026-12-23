@@ -1,124 +1,142 @@
-/* Базовые токены ZVEZDA */
 :root {
   --z-font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --z-font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
   --z-font-ui: "Manrope", system-ui, -apple-system, sans-serif;
 
+  --z-bg-white: #ffffff;
   --z-gold-border: #d4af37;
-  --z-surface-soft: #fffdf7;
-  --z-gold-grad-text: linear-gradient(
-    115deg,
-    #5c3d02 0%,
-    #7a5404 18%,
-    #c9961a 42%,
-    #f5d061 52%,
-    #fffbe0 58%,
-    #c9961a 78%,
-    #5c3d02 100%
-  );
-  --z-gold-grad-active: linear-gradient(135deg, #2b1f05 0%, #4a3508 55%, #5c3d02 100%);
-  --z-gold-active-text: #fde68a;
+  --z-gold-dark: #5c3d02;
+  --z-gold-light: #fde68a;
+  --z-gold-active-bg: linear-gradient(135deg, #2b1f05 0%, #4a3508 55%, #5c3d02 100%);
 }
 
-@keyframes goldShine {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes zvezdaGoldFlowAll {
-  0% { background-position: 100% 50%; }
-  50% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
-}
-
-@keyframes zvezdaGoldFlowSlow {
-  0% { background-position: 100% 50%; }
-  50% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
-}
-
-/* Принудительный шрифт как в конце старого CSS */
-html, body, app-root, app-root * {
+:host,
+:host *,
+html,
+body,
+app-root,
+app-root *,
+main,
+section,
+header,
+footer,
+nav,
+article,
+aside {
+  background: var(--z-bg-white) !important;
+  background-color: var(--z-bg-white) !important;
   box-sizing: border-box;
   font-family: var(--z-font-body);
+  border-radius: 0 !important;
 }
 
-h1, h2, h3, .zvezda-nav-brand {
+h1,
+h2,
+h3,
+.zvezda-nav-brand {
   font-family: var(--z-font-display);
 }
 
-small, .zvezda-kicker, .zvezda-badge {
+small,
+.zvezda-kicker,
+.zvezda-badge {
   font-family: var(--z-font-ui);
 }
 
-/* Золотой перелив текста */
-.zvezda-gold-text,
+/* Шапка и навигация */
 .zvezda-nav-links a,
 .zvezda-nav-links button,
-.zvezda-rect-btn,
 .zvezda-lang-btn:not(.is-active) {
-  background-image: var(--z-gold-grad-text);
-  background-size: 240% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: goldShine 5s ease-in-out infinite;
+  color: var(--z-gold-dark) !important;
+  -webkit-text-fill-color: var(--z-gold-dark) !important;
 }
 
-/* Строгие квадраты 0px, рамка 1.5px и единый блок иконок 38x38 */
-.zvezda-rect-btn,
+/* Единый блок кнопок 38x38 и переключатель языка */
 .zvezda-icon-btn,
 .zvezda-note-btn,
 .zvezda-sandwich-btn,
 .zvezda-lang-switch,
 .zvezda-lang-btn {
-  border-radius: 0;
-  border: 1.5px solid var(--z-gold-border);
-  background-color: var(--z-surface-soft);
+  border: 1.5px solid var(--z-gold-border) !important;
 }
 
 .zvezda-icon-btn,
 .zvezda-note-btn,
 .zvezda-sandwich-btn {
-  width: 38px;
-  min-width: 38px;
-  height: 38px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 38px;
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 38px !important;
+  color: var(--z-gold-dark) !important;
+  -webkit-text-fill-color: var(--z-gold-dark) !important;
 }
 
-/* Активные состояния: язык, фильтры, корзина */
-.zvezda-lang-btn.is-active,
-.zvezda-filters button.active,
-.zvezda-cart-checkout {
-  background-image: var(--z-gold-grad-active);
-  background-color: #2b1f05;
-  color: var(--z-gold-active-text);
-  -webkit-text-fill-color: var(--z-gold-active-text);
-  border-color: var(--z-gold-border);
+/* Гамбургер: 3 полоски */
+.zvezda-sandwich-btn {
+  flex-direction: column !important;
+  gap: 4px !important;
 }
 
-/* Переключатель языка без хвостов и лесенок */
-.zvezda-lang-switch {
-  display: inline-grid;
-  grid-template-columns: 38px 38px;
-  width: 76px;
-  height: 38px;
-  overflow: hidden;
+.zvezda-sandwich-btn span {
+  display: block !important;
+  width: 18px !important;
+  height: 1.5px !important;
+  background: var(--z-gold-dark) !important;
+  background-color: var(--z-gold-dark) !important;
 }
 
-.zvezda-lang-btn {
-  width: 38px;
-  height: 100%;
-  padding: 0;
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Убираем рамку, тень и лишний фон у рисунка бренда */
+app-root .brand-hero,
+app-root .brand-hero img,
+app-root .hero-card,
+app-root .hero-card img,
+app-root .hero-slide,
+app-root .hero-wrapper,
+app-root .slide-card,
+app-root .brand-frame,
+app-root [class*="hero"] img,
+app-root img[src*="Image/"],
+app-root img[src*="Главная"],
+app-root .zvezda-hero-art-stage,
+app-root .zvezda-hero-full__art,
+app-root .zvezda-hero-artwork {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* Убираем наложенную золотую звезду поверх картинки на главной */
+app-root .zvezda-chimes-star {
+  display: none !important;
+}
+
+/* Кнопки под блоком «МОСКВА» */
+.zvezda-rect-btn {
+  border: 1.5px solid var(--z-gold-border) !important;
+  color: var(--z-gold-dark) !important;
+  -webkit-text-fill-color: var(--z-gold-dark) !important;
+}
+
+app-root .zvezda-rect-btn:hover,
+app-root .zvezda-rect-btn:focus-visible {
+  background: var(--z-gold-active-bg) !important;
+  color: var(--z-gold-light) !important;
+  -webkit-text-fill-color: var(--z-gold-light) !important;
+}
+
+/* Активный язык, фильтры, корзина */
+app-root .zvezda-lang-btn.is-active,
+app-root .zvezda-filters button.active,
+app-root .zvezda-cart-checkout {
+  background: var(--z-gold-active-bg) !important;
+  color: var(--z-gold-light) !important;
+  -webkit-text-fill-color: var(--z-gold-light) !important;
+  border-color: var(--z-gold-border) !important;
 }

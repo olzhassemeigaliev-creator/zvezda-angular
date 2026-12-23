@@ -1,0 +1,30 @@
+<section class="catalog-page">
+  <header class="catalog-page__head">
+    <div>
+      <span class="catalog-page__kicker">Витрина ({{ store.savedCount() }})</span>
+      <h1 class="catalog-page__title">
+        Каталог ZVEZDA
+        <span class="catalog-page__star" aria-hidden="true">★</span>
+      </h1>
+    </div>
+
+    <nav class="catalog-page__tabs" aria-label="Разделы каталога">
+      <a routerLink="lines" routerLinkActive="active" (click)="store.setLine('all')">Коллекции</a>
+      <a routerLink="flacons" routerLinkActive="active" (click)="store.setLine('all')">Флаконы</a>
+    </nav>
+  </header>
+
+  <section class="catalog-hero" style="background-image: url('assets/Image/Главная.jpeg')">
+    <div class="catalog-hero__scrim"></div>
+    <div class="catalog-hero__inner">
+      <div class="catalog-hero__supertitle">ГЖЕЛЬСКИЕ<br />ЭДИЦИИ</div>
+      <div class="catalog-hero__bottom">
+        <p class="catalog-hero__desc">
+        {{ store.lines()[0].visualIdea }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <router-outlet />
+</section>

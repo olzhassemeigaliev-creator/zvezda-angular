@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ZvezdaStoreService } from '../../services/zvezda-store.service';
 
 @Component({
   selector: 'app-brand-page',
   standalone: true,
-  template: `
-    <section class="zvezda-section">
-      <h2>Бренд ZVEZDA</h2>
-      <p>Раздел под твою переделку концепции, упаковки и истории бренда.</p>
-    </section>
-  `,
+  imports: [RouterLink],
+  templateUrl: './brand-page.component.html',
+  styleUrl: './brand-page.component.css',
 })
-export class BrandPageComponent {}
+export class BrandPageComponent {
+  readonly store = inject(ZvezdaStoreService);
+}

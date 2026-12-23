@@ -1,0 +1,73 @@
+.flacons-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.flacons-toolbar button {
+  padding: 8px 14px;
+  border: 1.5px solid #d4af37;
+  background: #ffffff;
+  color: #5c3d02;
+  cursor: pointer;
+}
+
+.flacons-toolbar button.active {
+  background: linear-gradient(135deg, #2b1f05 0%, #4a3508 55%, #5c3d02 100%);
+  color: #fde68a;
+}
+
+.flacons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.flacon-card {
+  border: 1.5px solid #d4af37;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.flacon-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 12px;
+}
+
+.flacon-swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #5c3d02;
+  flex: 0 0 18px;
+}
+
+.flacon-card__head h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.flacon-card__head p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.flacon-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.flacon-card__actions button {
+  padding: 8px 12px;
+  border: 1.5px solid #d4af37;
+  background: #ffffff;
+  color: #5c3d02;
+  cursor: pointer;
+}

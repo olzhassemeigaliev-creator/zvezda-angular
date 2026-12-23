@@ -13,6 +13,7 @@ export const CATALOG_ROUTES: Routes = [
       { path: 'lines', component: LinesTabComponent },
       { path: 'flacons', component: FlaconsTabComponent },
       { path: 'flacon/:id', component: FlaconDetailPageComponent },
+      { path: ':id', component: FlaconDetailPageComponent },
     ],
   },
 ];

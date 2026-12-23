@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ZvezdaStoreService } from '../../services/zvezda-store.service';
 
 @Component({
   selector: 'app-contacts-page',
   standalone: true,
-  template: `
-    <section class="zvezda-section">
-      <h2>Контакты</h2>
-      <p>Связь: Zvezda&#64;zvezda.ru</p>
-    </section>
-  `,
+  imports: [RouterLink],
+  templateUrl: './contacts-page.component.html',
+  styleUrl: './contacts-page.component.css',
 })
-export class ContactsPageComponent {}
+export class ContactsPageComponent {
+  readonly store = inject(ZvezdaStoreService);
+}

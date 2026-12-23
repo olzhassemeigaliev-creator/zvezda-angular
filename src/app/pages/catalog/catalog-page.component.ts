@@ -1,21 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ZvezdaStoreService } from '../../services/zvezda-store.service';
 
 @Component({
   selector: 'app-catalog-page',
   standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
-  template: `
-    <section class="zvezda-section">
-      <header class="zvezda-section__head">
-        <h2>Каталог ZVEZDA</h2>
-        <nav class="zvezda-filters">
-          <a routerLink="lines" routerLinkActive="active">Коллекции</a>
-          <a routerLink="flacons" routerLinkActive="active">Флаконы</a>
-        </nav>
-      </header>
-      <router-outlet />
-    </section>
-  `,
+  templateUrl: './catalog-page.component.html',
+  styleUrl: './catalog-page.component.css',
 })
-export class CatalogPageComponent {}
+export class CatalogPageComponent {
+  readonly store = inject(ZvezdaStoreService);
+} 

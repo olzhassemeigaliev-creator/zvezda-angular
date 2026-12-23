@@ -1,0 +1,115 @@
+<section class="collections-page" aria-label="Коллекции ZVEZDA">
+  <header class="collections-page__head">
+    <div>
+      <span class="collections-page__kicker">
+        Флагман «Zvezda» и {{ store.lines().length }} коллекций бренда
+      </span>
+      <h1 class="collections-page__title">
+        Коллекции ZVEZDA
+        <span aria-hidden="true">★</span>
+      </h1>
+    </div>
+  </header>
+
+  <nav class="collections-page__tabs" aria-label="Выбор коллекции">
+    <button
+      type="button"
+      class="collections-page__tab"
+      [class.is-active]="store.selectedLineId() === 'all'"
+      (click)="store.setLine('all')"
+    >
+      Все {{ store.lines().length }} коллекций
+    </button>
+    @for (line of store.lines(); track line.id) {
+      <button
+        type="button"
+        class="collections-page__tab"
+        [class.is-active]="store.selectedLineId() === line.id"
+        (click)="store.setLine(line.id)"
+      >
+        {{ getEditionTitle(line) }}
+      </button>
+    }
+  </nav>
+
+  @for (line of visibleLines(); track line.id) {
+    <article
+      class="collection-hero"
+      [id]="'edition-' + line.id"
+      style="background-image: url('assets/Image/Главная11.jpeg')"
+    >
+      <div class="collection-hero__scrim"></div>
+      <div class="collection-hero__inner">
+        <div class="collection-hero__top">
+          <span class="collection-hero__eyebrow">
+            КОЛЛЕКЦИЯ #0{{ line.order }} • ZVEZDA
+          </span>
+          <h2 class="collection-hero__title">
+            {{ getEditionTitle(line) }}
+          </h2>
+        </div>
+
+        <div class="collection-hero__bottom">
+          <div class="collection-hero__copy">
+            <p class="collection-hero__tagline">{{ line.visualIdea }}</p>
+            <p class="collection-hero__desc">{{ line.scentMeaning }}</p>
+            <button
+              type="button"
+              class="collection-hero__cta"
+              (click)="openLineInCatalog(line.id)"
+            >
+              ОТКРЫТЬ КОЛЛЕКЦИЮ &rsaquo;
+            </button>
+          </div>
+
+          @if (getLinePreviewItem(line.id); as item) {
+            <div
+              class="collection-card"
+              role="button"
+              tabindex="0"
+              (click)="openFlaconDetail(item.id)"
+              (keydown.enter)="openFlaconDetail(item.id)"
+            >
+              <img
+                [src]="item.image || 'assets/Image/z5.jpeg'"
+                [alt]="item.name"
+                class="collection-card__img"
+              />
+              <div class="collection-card__body">
+                <div class="collection-card__meta">
+                  <div class="collection-card__name">{{ item.name }}</div>
+                  <div class="collection-card__notes">{{ item.scentProfile }}</div>
+                </div>
+                <div class="collection-card__controls" (click)="$event.stopPropagation()">
+                  <button
+                    type="button"
+                    (click)="prevLinePreview(line.id)"
+                    aria-label="Предыдущий объект"
+                  >
+                    &lsaquo;
+                  </button>
+                  <span class="collection-card__counter">
+                    {{ getLinePreviewIndex(line.id) + 1 }}/{{ getLineItemsCount(line.id) }}
+                  </span>
+                  <button
+                    type="button"
+                    (click)="nextLinePreview(line.id)"
+                    aria-label="Следующий объект"
+                  >
+                    &rsaquo;
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </article>
+  }
+
+  <div class="collections-page__footer">
+    <a class="zvezda-rect-btn" routerLink="/catalog/flacons" (click)="store.setLine('all')">
+      Перейти в каталог
+    </a>
+  </div>
+</section>
