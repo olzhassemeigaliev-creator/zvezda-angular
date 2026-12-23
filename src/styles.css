@@ -23,11 +23,8 @@ footer,
 nav,
 article,
 aside {
-  background: var(--z-bg-white) !important;
-  background-color: var(--z-bg-white) !important;
   box-sizing: border-box;
   font-family: var(--z-font-body);
-  border-radius: 0 !important;
 }
 
 h1,
@@ -109,7 +106,6 @@ app-root .zvezda-hero-artwork {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
-  overflow: visible !important;
 }
 
 /* Убираем наложенную золотую звезду поверх картинки на главной */
