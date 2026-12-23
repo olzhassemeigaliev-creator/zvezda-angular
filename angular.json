@@ -20,12 +20,7 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets",
-              {
-                "glob": "**/*",
-                "input": "Image",
-                "output": "assets/Image"
-              }
+              "src/assets"
             ],
             "styles": ["src/styles.css"],
             "scripts": [],
@@ -45,8 +40,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "16kb",
+                  "maximumError": "32kb"
                 }
               ],
               "outputHashing": "all"
@@ -84,12 +79,7 @@
             "tsConfig": "tsconfig.spec.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets",
-              {
-                "glob": "**/*",
-                "input": "Image",
-                "output": "assets/Image"
-              }
+              "src/assets"
             ],
             "styles": ["src/styles.css"],
             "scripts": []

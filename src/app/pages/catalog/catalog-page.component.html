@@ -1,30 +1,67 @@
-<section class="catalog-page">
-  <header class="catalog-page__head">
+<section class="zvezda-section">
+  <div class="zvezda-section__head">
     <div>
-      <span class="catalog-page__kicker">Витрина ({{ store.savedCount() }})</span>
-      <h1 class="catalog-page__title">
-        Каталог ZVEZDA
-        <span class="catalog-page__star" aria-hidden="true">★</span>
-      </h1>
+      <span class="zvezda-kicker">Витрина ({{ store.storage.count() }})</span>
+      <h2>Каталог ZVEZDA ★</h2>
     </div>
+    <div class="zvezda-filters">
+      <button type="button" [class.active]="store.selectedLineId() === 'all'" (click)="store.setLine('all')">Все флаконы</button>
+      @for (line of store.lines(); track line.id) {
+        <button type="button" [class.active]="store.selectedLineId() === line.id" (click)="store.setLine(line.id)">
+          {{ store.getEditionTitle(line) }}
+        </button>
+      }
+    </div>
+  </div>
 
-    <nav class="catalog-page__tabs" aria-label="Разделы каталога">
-      <a routerLink="lines" routerLinkActive="active" (click)="store.setLine('all')">Коллекции</a>
-      <a routerLink="flacons" routerLinkActive="active" (click)="store.setLine('all')">Флаконы</a>
-    </nav>
-  </header>
-
-  <section class="catalog-hero" style="background-image: url('assets/Image/Главная.jpeg')">
-    <div class="catalog-hero__scrim"></div>
-    <div class="catalog-hero__inner">
-      <div class="catalog-hero__supertitle">ГЖЕЛЬСКИЕ<br />ЭДИЦИИ</div>
-      <div class="catalog-hero__bottom">
-        <p class="catalog-hero__desc">
-        {{ store.lines()[0].visualIdea }}
-        </p>
+  <section class="zvezda-gzhel-hero" style="background-image: url('assets/Image/Главная.jpeg')">
+    <div class="zvezda-gzhel-hero__scrim"></div>
+    <div class="zvezda-gzhel-hero__inner">
+      <h3>{{ store.activeBannerLine().title }}</h3>
+      <div class="zvezda-gzhel-hero__bottom">
+        <div>
+          <p>{{ store.activeBannerDescription() }}</p>
+          <button type="button" class="zvezda-gzhel-hero__cta" (click)="store.setLine(store.activeBannerLine().id)">ОТКРЫТЬ КОЛЛЕКЦИЮ ›</button>
+        </div>
+        @if (store.currentBannerItem(); as item) {
+          <div class="zvezda-gzhel-mini-card" (click)="store.openFlaconDetail(item.id)">
+            <img src="assets/Image/Главная.jpeg" [alt]="item.name" class="zvezda-gzhel-mini-card__img" />
+            <div class="zvezda-gzhel-mini-card__body">
+              <div>
+                <div>{{ item.name }}</div>
+                <small>{{ item.notes }}</small>
+              </div>
+              <div class="zvezda-gzhel-mini-card__controls" (click)="$event.stopPropagation()">
+                <button type="button" (click)="store.prevBannerItem()">‹</button>
+                <span>{{ store.bannerItemIndex() + 1 }}/{{ store.bannerItems().length }}</span>
+                <button type="button" (click)="store.nextBannerItem()">›</button>
+              </div>
+            </div>
+          </div>
+        }
       </div>
     </div>
   </section>
 
-  <router-outlet />
+  <div class="zvezda-flacons-grid">
+    @for (flacon of store.filteredFlacons(); track flacon.id) {
+      <article class="zvezda-flacon-card">
+        <div class="zvezda-flacon-card__header" (click)="store.openFlaconDetail(flacon.id)">
+          <span class="zvezda-swatch" [style.backgroundColor]="flacon.hexColor"></span>
+          <div>
+            <h3>{{ flacon.name }}</h3>
+            <p>{{ flacon.cityOrTheme }} • {{ flacon.colorName }}</p>
+          </div>
+        </div>
+        <p><strong>Мотив:</strong> {{ flacon.motif }}</p>
+        <p><strong>Характер:</strong> {{ flacon.scentProfile }}</p>
+        <div class="zvezda-hero-actions">
+          <button type="button" class="zvezda-collect-btn" (click)="store.addToCart(flacon)">В корзину</button>
+          <button type="button" class="zvezda-collect-btn" [class.saved]="store.isSaved(flacon.id)" (click)="store.toggleFlacon(flacon.id)">
+            {{ store.isSaved(flacon.id) ? '★ В коллекции' : '☆ В коллекцию' }}
+          </button>
+        </div>
+      </article>
+    }
+  </div>
 </section>

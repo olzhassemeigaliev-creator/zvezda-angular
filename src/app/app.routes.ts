@@ -4,19 +4,17 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./landing/landing-page.component').then((m) => m.LandingPageComponent),
+      import('./pages/home/home-page.component').then((m) => m.HomePageComponent),
   },
   {
     path: 'collections',
     loadComponent: () =>
-      import('./pages/collections/collections-page.component').then(
-        (m) => m.CollectionsPageComponent
-      ),
+      import('./pages/collections/collections-page.component').then((m) => m.CollectionsPageComponent),
   },
   {
     path: 'catalog',
-    loadChildren: () =>
-      import('./pages/catalog/catalog.routes').then((m) => m.CATALOG_ROUTES),
+    loadComponent: () =>
+      import('./pages/catalog/catalog-page.component').then((m) => m.CatalogPageComponent),
   },
   {
     path: 'brand',
@@ -26,9 +24,7 @@ export const routes: Routes = [
   {
     path: 'contacts',
     loadComponent: () =>
-      import('./pages/contacts/contacts-page.component').then(
-        (m) => m.ContactsPageComponent
-      ),
+      import('./pages/contacts/contacts-page.component').then((m) => m.ContactsPageComponent),
   },
   { path: '**', redirectTo: '' },
 ];

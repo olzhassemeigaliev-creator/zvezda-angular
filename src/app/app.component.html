@@ -1,1 +1,241 @@
-<router-outlet />
+<div class="zvezda-page-shell" [class.is-menu-shifted]="store.menuOpen()" [class.is-cart-shifted]="store.cartOpen()">
+  <header class="zvezda-navbar">
+    <div class="zvezda-navbar__inner">
+      <div class="zvezda-navbar__left">
+        <button
+          type="button"
+          class="zvezda-sandwich-btn"
+          [class.is-open]="store.menuOpen()"
+          (click)="store.toggleMenu()"
+          aria-label="Открыть меню"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <a routerLink="/" class="zvezda-nav-brand" (click)="store.closeMenu()">ZVEZDA ★</a>
+      </div>
+
+      <nav class="zvezda-nav-links" aria-label="Навигация по страницам">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Москва</a>
+        <span class="zvezda-nav-sep">|</span>
+        <a routerLink="/collections" routerLinkActive="active" (click)="store.setLine('all')">Коллекции</a>
+        <span class="zvezda-nav-sep">|</span>
+        <a routerLink="/catalog" routerLinkActive="active" (click)="store.setLine('all')">Каталог</a>
+        <span class="zvezda-nav-sep">|</span>
+        <a routerLink="/brand" routerLinkActive="active">О нас</a>
+        <span class="zvezda-nav-sep">|</span>
+        <a routerLink="/contacts" routerLinkActive="active">Контакты</a>
+      </nav>
+
+      <div class="zvezda-navbar__actions">
+        <div class="zvezda-lang-switch">
+          <button type="button" class="zvezda-lang-btn" [class.is-active]="store.lang() === 'en'" (click)="store.setLang('en')">EN</button>
+          <button type="button" class="zvezda-lang-btn" [class.is-active]="store.lang() === 'ru'" (click)="store.setLang('ru')">RU</button>
+        </div>
+        <button type="button" class="zvezda-note-btn" [class.is-playing]="store.march.isPlaying()" (click)="store.march.toggle()">
+          {{ store.march.isPlaying() ? '♫' : '♪' }}
+        </button>
+        <button type="button" class="zvezda-icon-btn" (click)="store.openSearch()">🔍</button>
+        <button type="button" class="zvezda-icon-btn" (click)="store.openFavorites()">♡ <span>{{ store.favoriteItems().length }}</span></button>
+        <button type="button" class="zvezda-icon-btn" (click)="store.openAuth('register')">👤</button>
+        <button type="button" class="zvezda-icon-btn" (click)="store.openCart()">🛍️ <span>{{ store.cartCount() }}</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="zvezda-page" (pointerdown)="store.onPointerDown($event)" (pointerup)="store.onPointerUp($event)">
+    <button type="button" class="zvezda-arrow-btn zvezda-arrow-btn--prev" (click)="store.prevPage()">←</button>
+    <button type="button" class="zvezda-arrow-btn zvezda-arrow-btn--next" (click)="store.nextPage()">→</button>
+
+    @if (store.searchOpen()) {
+      <div class="zvezda-search-top-bar" (click)="$event.stopPropagation()">
+        <div class="zvezda-search-bar">
+          <input
+            type="text"
+            class="zvezda-search-bar__input"
+            placeholder="Начните поиск"
+            [value]="store.searchQuery()"
+            (input)="store.searchQuery.set($any($event.target).value)"
+            (keydown.escape)="store.searchOpen.set(false)"
+          />
+          <button type="button" class="zvezda-search-bar__close-btn" (click)="store.searchOpen.set(false)">✕</button>
+        </div>
+        @if (store.searchQuery().trim().length > 0) {
+          <div class="zvezda-search-dropdown">
+            @for (item of store.searchResults(); track item.id) {
+              <div class="zvezda-search-row">
+                <img [src]="item.image" [alt]="item.name" />
+                <div class="zvezda-search-row__info">
+                  <strong>{{ item.name }}</strong>
+                  <span>{{ item.scentProfile }}</span>
+                </div>
+                <div class="zvezda-search-row__btns">
+                  <button type="button" (click)="store.toggleFlacon(item.id)">{{ store.isSaved(item.id) ? '♥' : '♡' }}</button>
+                  <button type="button" (click)="store.addToCart(item); store.searchOpen.set(false)">В корзину</button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (store.favoritesOpen()) {
+      <section class="zvezda-wishlist-sheet">
+        <div class="zvezda-wishlist-sheet__inner">
+          <button type="button" class="zvezda-wishlist-sheet__close" (click)="store.favoritesOpen.set(false)">✕</button>
+          <h2>ИЗБРАННОЕ ({{ store.favoriteItems().length }})</h2>
+          @if (store.favoriteItems().length === 0) {
+            <p>Вы пока ничего не добавили в избранное.</p>
+          } @else {
+            <div class="zvezda-flacons-grid">
+              @for (item of store.favoriteItems(); track item.id) {
+                <article class="zvezda-flacon-card">
+                  <img [src]="item.image" [alt]="item.name" (click)="store.openFlaconDetail(item.id); store.favoritesOpen.set(false)" />
+                  <h4>{{ item.name }}</h4>
+                  <p>{{ item.scentProfile }}</p>
+                  <div class="zvezda-hero-actions">
+                    <button type="button" class="zvezda-rect-btn" (click)="store.addToCart(item)">В корзину</button>
+                    <button type="button" class="zvezda-btn-outline" (click)="store.toggleFlacon(item.id)">Убрать</button>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    } @else if (store.authOpen()) {
+      <section class="zvezda-auth-sheet">
+        <div class="zvezda-auth-sheet__inner">
+          <button type="button" class="zvezda-wishlist-sheet__close" (click)="store.closeAuth()">✕</button>
+          <div class="zvezda-auth-card">
+            <div class="zvezda-auth-brand">★ ZVEZDA</div>
+            @if (store.currentUser(); as user) {
+              <p>{{ user.name }} ({{ user.email }})</p>
+              <button type="button" class="zvezda-auth-submit" (click)="store.logoutUser()">Выйти</button>
+            } @else {
+              <div class="zvezda-auth-tabs">
+                <button type="button" class="zvezda-auth-tab" [class.is-active]="store.authMode() === 'login'" (click)="store.authMode.set('login')">Вход</button>
+                <button type="button" class="zvezda-auth-tab" [class.is-active]="store.authMode() === 'register'" (click)="store.authMode.set('register')">Регистрация</button>
+              </div>
+              <form class="zvezda-auth-form" (ngSubmit)="store.submitAuth()">
+                @if (store.authMode() === 'register') {
+                  <label class="zvezda-auth-field">
+                    <span>Ваше имя</span>
+                    <input type="text" [ngModel]="store.authName()" (ngModelChange)="store.authName.set($event)" name="authName" required />
+                  </label>
+                }
+                <label class="zvezda-auth-field">
+                  <span>E-MAIL</span>
+                  <input type="email" [ngModel]="store.authEmail()" (ngModelChange)="store.authEmail.set($event)" name="authEmail" required />
+                </label>
+                <label class="zvezda-auth-field">
+                  <span>Пароль</span>
+                  <input type="password" [ngModel]="store.authPassword()" (ngModelChange)="store.authPassword.set($event)" name="authPassword" required />
+                </label>
+                <button type="submit" class="zvezda-auth-submit">Продолжить</button>
+              </form>
+            }
+          </div>
+        </div>
+      </section>
+    } @else {
+      <router-outlet />
+    }
+  </main>
+</div>
+
+<footer class="zvezda-footer-dark">
+  <div class="zvezda-footer-dark__top">
+    <div>
+      <h3>ПОДПИСКА НА РАССЫЛКУ</h3>
+      <p>Будьте первыми, кто узнает о новостях и специальных предложениях</p>
+    </div>
+    <form class="zvezda-footer-dark__input-row" (submit)="$event.preventDefault()">
+      <input type="email" placeholder="Введите ваш e-mail" />
+      <button type="submit">ПОДПИСАТЬСЯ</button>
+    </form>
+  </div>
+  <div class="zvezda-footer-dark__cols">
+    <div class="zvezda-footer-dark__col">
+      <h4>РАЗДЕЛЫ</h4>
+      <a routerLink="/catalog">Все коллекции</a>
+      <a routerLink="/">Москва (Флагман)</a>
+      <a routerLink="/collections">Коллекции</a>
+      <a routerLink="/brand">Концепция</a>
+    </div>
+    <div class="zvezda-footer-dark__col">
+      <h4>БРЕНД</h4>
+      <a routerLink="/brand">О бренде</a>
+      <a routerLink="/contacts">Контакты</a>
+      <a routerLink="/catalog">Каталог</a>
+    </div>
+  </div>
+</footer>
+
+@if (store.menuOpen()) {
+  <div class="zvezda-menu-backdrop" (click)="store.closeMenu()">
+    <aside class="zvezda-menu-drawer" (click)="$event.stopPropagation()">
+      <div class="zvezda-menu-head">
+        <h2>МЕНЮ ZVEZDA</h2>
+        <button type="button" class="zvezda-menu-close" (click)="store.closeMenu()">✕</button>
+      </div>
+      <div class="zvezda-menu-section">
+        <a class="zvezda-menu-link" routerLink="/" (click)="store.closeMenu()">Москва</a>
+        <a class="zvezda-menu-link" routerLink="/collections" (click)="store.closeMenu()">Коллекции</a>
+        <a class="zvezda-menu-link" routerLink="/catalog" (click)="store.closeMenu()">Каталог</a>
+        <a class="zvezda-menu-link" routerLink="/brand" (click)="store.closeMenu()">О нас</a>
+        <a class="zvezda-menu-link" routerLink="/contacts" (click)="store.closeMenu()">Контакты</a>
+      </div>
+      <div class="zvezda-menu-section">
+        <span class="zvezda-menu-heading">ЛИНИИ КОЛЛЕКЦИИ</span>
+        @for (line of store.lines(); track line.id) {
+          <button type="button" class="zvezda-menu-link" (click)="store.openLineInCatalog(line.id)">
+            {{ store.getEditionTitle(line) }}
+          </button>
+        }
+      </div>
+    </aside>
+  </div>
+}
+
+@if (store.cartOpen()) {
+  <div class="zvezda-cart-backdrop" (click)="store.cartOpen.set(false)">
+    <aside class="zvezda-cart-drawer" (click)="$event.stopPropagation()">
+      <div class="zvezda-cart-head">
+        <h2>КОРЗИНА ({{ store.cartCount() }})</h2>
+        <button type="button" class="zvezda-cart-close" (click)="store.cartOpen.set(false)">✕</button>
+      </div>
+      <div class="zvezda-cart-gift__track">
+        <div class="zvezda-cart-gift__fill" [style.width.%]="store.cartTotalUsd() <= 0 ? 0 : store.giftProgressPercent()"></div>
+      </div>
+      @if (store.cartItems().length === 0) {
+        <p>Корзина пока пуста.</p>
+      } @else {
+        @for (item of store.cartItems(); track item.id) {
+          <div class="zvezda-cart-row">
+            <img class="zvezda-cart-row__img" [src]="item.image" [alt]="item.name" />
+            <div class="zvezda-cart-row__main">
+              <div class="zvezda-cart-row__top">
+                <strong>{{ item.name }}</strong>
+                <span>${{ (item.priceUsd ?? store.defaultPriceUsd) * item.qty }}</span>
+              </div>
+              <div class="zvezda-cart-row__bottom">
+                <div class="zvezda-cart-qty">
+                  <button type="button" (click)="store.changeCartQty(item.id, -1)">−</button>
+                  <span>{{ item.qty }}</span>
+                  <button type="button" (click)="store.changeCartQty(item.id, 1)">+</button>
+                </div>
+                <button type="button" (click)="store.removeCartItem(item.id)">✕</button>
+              </div>
+            </div>
+          </div>
+        }
+        <div class="zvezda-cart-total">
+          <span>ИТОГО</span>
+          <strong>${{ store.cartTotalUsd() }}</strong>
+        </div>
+        <button type="button" class="zvezda-cart-checkout">ОФОРМИТЬ ЗАКАЗ</button>
+      }
+    </aside>
+  </div>
+}

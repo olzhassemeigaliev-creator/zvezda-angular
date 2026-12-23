@@ -1,44 +1,11 @@
-<div class="flacons-toolbar">
-  <button
-    type="button"
-    [class.active]="store.selectedLineId() === 'all'"
-    (click)="store.setLine('all')"
-  >
-    Все флаконы
-  </button>
-  @for (line of store.lines(); track line.id) {
-    <button
-      type="button"
-      [class.active]="store.selectedLineId() === line.id"
-      (click)="store.setLine(line.id)"
-    >
-      {{ line.title }}
-    </button>
-  }
-</div>
-
-<div class="flacons-grid">
-  @for (flacon of store.filteredFlacons(); track flacon.id) {
-    <article class="flacon-card" [class.is-hub]="flacon.isMoscowHub">
-      <a class="flacon-card__head" [routerLink]="['/catalog/flacon', flacon.id]">
-        <span class="flacon-swatch" [style.backgroundColor]="flacon.hexColor"></span>
-        <div>
-          <h3>{{ flacon.name }}</h3>
-          <p>{{ flacon.cityOrTheme }} · {{ flacon.colorName }}</p>
-        </div>
-      </a>
-
-      <p><strong>Мотив:</strong> {{ flacon.motif }}</p>
-      <p><strong>Характер:</strong> {{ flacon.scentProfile }}</p>
-
-      <div class="flacon-card__actions">
-        <button type="button" (click)="store.toggleFlacon(flacon.id)">
-          {{ store.isSaved(flacon.id) ? '★ В коллекции' : '☆ В избранное' }}
-        </button>
-        <button type="button" (click)="store.addToCart(flacon)">
-          В корзину · ${{ flacon.priceUsd ?? store.defaultPriceUsd }}
-        </button>
-      </div>
-    </article>
-  }
-</div>
+<section class="zvezda-section">
+  <span class="zvezda-kicker">О бренде и концепции</span>
+  <h2>О нас — вселенная ZVEZDA</h2>
+  <p>
+    ZVEZDA объединяет торжественную эстетику гжели, символику новогодних и памятных игрушек и характер коллекционных ароматов.
+  </p>
+  <div class="zvezda-hero-actions">
+    <a class="zvezda-rect-btn" routerLink="/collections">Смотреть коллекции</a>
+    <a class="zvezda-btn-outline" routerLink="/catalog">Перейти в каталог</a>
+  </div>
+</section>

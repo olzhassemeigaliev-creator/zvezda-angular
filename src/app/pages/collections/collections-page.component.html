@@ -1,115 +1,101 @@
-<section class="collections-page" aria-label="Коллекции ZVEZDA">
-  <header class="collections-page__head">
+<section class="zvezda-editions">
+  <div class="zvezda-editions__head">
     <div>
-      <span class="collections-page__kicker">
-        Флагман «Zvezda» и {{ store.lines().length }} коллекций бренда
-      </span>
-      <h1 class="collections-page__title">
-        Коллекции ZVEZDA
-        <span aria-hidden="true">★</span>
-      </h1>
+      <span class="zvezda-kicker">Флагман «Zvezda» и коллекции бренда</span>
+      <h2>Коллекции ZVEZDA ★</h2>
     </div>
-  </header>
+  </div>
 
-  <nav class="collections-page__tabs" aria-label="Выбор коллекции">
-    <button
-      type="button"
-      class="collections-page__tab"
-      [class.is-active]="store.selectedLineId() === 'all'"
-      (click)="store.setLine('all')"
-    >
-      Все {{ store.lines().length }} коллекций
+  <nav class="zvezda-editions__tabs">
+    <button type="button" class="zvezda-editions__tab" [class.is-active]="store.selectedLineId() === 'all'" (click)="store.setLine('all')">
+      Все коллекции
     </button>
     @for (line of store.lines(); track line.id) {
-      <button
-        type="button"
-        class="collections-page__tab"
-        [class.is-active]="store.selectedLineId() === line.id"
-        (click)="store.setLine(line.id)"
-      >
-        {{ getEditionTitle(line) }}
+      <button type="button" class="zvezda-editions__tab" [class.is-active]="store.selectedLineId() === line.id" (click)="store.selectEditionLine(line.id)">
+        {{ store.getEditionTitle(line) }}
       </button>
     }
   </nav>
 
-  @for (line of visibleLines(); track line.id) {
-    <article
-      class="collection-hero"
-      [id]="'edition-' + line.id"
-      style="background-image: url('assets/Image/Главная11.jpeg')"
-    >
-      <div class="collection-hero__scrim"></div>
-      <div class="collection-hero__inner">
-        <div class="collection-hero__top">
-          <span class="collection-hero__eyebrow">
-            КОЛЛЕКЦИЯ #0{{ line.order }} • ZVEZDA
-          </span>
-          <h2 class="collection-hero__title">
-            {{ getEditionTitle(line) }}
-          </h2>
+  @if (store.inspectedFlacon(); as flacon) {
+    <div class="zvezda-product-detail">
+      <div class="zvezda-product-detail__top">
+        <button type="button" class="zvezda-product-detail__back" (click)="store.closeFlaconDetail()">‹ НАЗАД К КОЛЛЕКЦИЯМ</button>
+        <span>{{ store.activeBannerLine().title }} / {{ flacon.name }}</span>
+      </div>
+      <div class="zvezda-product-detail__grid">
+        <div class="zvezda-product-gallery">
+          <img [src]="store.currentDetailImage()" [alt]="flacon.name" class="zvezda-product-gallery__img" />
         </div>
-
-        <div class="collection-hero__bottom">
-          <div class="collection-hero__copy">
-            <p class="collection-hero__tagline">{{ line.visualIdea }}</p>
-            <p class="collection-hero__desc">{{ line.scentMeaning }}</p>
-            <button
-              type="button"
-              class="collection-hero__cta"
-              (click)="openLineInCatalog(line.id)"
-            >
-              ОТКРЫТЬ КОЛЛЕКЦИЮ &rsaquo;
+        <div>
+          <h3>{{ flacon.name }}</h3>
+          <p>{{ flacon.motif }} • {{ flacon.scentProfile }}</p>
+          <div class="zvezda-volume-single">100 мл</div>
+          <div class="zvezda-hero-actions">
+            <button type="button" class="zvezda-rect-btn" (click)="store.addToCart(flacon)">
+              В КОРЗИНУ — ${{ flacon.priceUsd ?? store.defaultPriceUsd }}
+            </button>
+            <button type="button" class="zvezda-btn-outline" (click)="store.toggleFlacon(flacon.id)">
+              {{ store.isSaved(flacon.id) ? '♥ В избранном' : '♡ В избранное' }}
             </button>
           </div>
-
-          @if (getLinePreviewItem(line.id); as item) {
-            <div
-              class="collection-card"
-              role="button"
-              tabindex="0"
-              (click)="openFlaconDetail(item.id)"
-              (keydown.enter)="openFlaconDetail(item.id)"
-            >
-              <img
-                [src]="item.image || 'assets/Image/z5.jpeg'"
-                [alt]="item.name"
-                class="collection-card__img"
-              />
-              <div class="collection-card__body">
-                <div class="collection-card__meta">
-                  <div class="collection-card__name">{{ item.name }}</div>
-                  <div class="collection-card__notes">{{ item.scentProfile }}</div>
-                </div>
-                <div class="collection-card__controls" (click)="$event.stopPropagation()">
-                  <button
-                    type="button"
-                    (click)="prevLinePreview(line.id)"
-                    aria-label="Предыдущий объект"
-                  >
-                    &lsaquo;
-                  </button>
-                  <span class="collection-card__counter">
-                    {{ getLinePreviewIndex(line.id) + 1 }}/{{ getLineItemsCount(line.id) }}
-                  </span>
-                  <button
-                    type="button"
-                    (click)="nextLinePreview(line.id)"
-                    aria-label="Следующий объект"
-                  >
-                    &rsaquo;
-                  </button>
-                </div>
-              </div>
-            </div>
-          }
+          <nav class="zvezda-plain-tabs">
+            <button type="button" class="zvezda-plain-tabs__btn" (click)="store.selectDetailTab('notes')">НОТЫ</button>
+            <button type="button" class="zvezda-plain-tabs__btn" (click)="store.selectDetailTab('ingredients')">СОСТАВ</button>
+            <button type="button" class="zvezda-plain-tabs__btn" (click)="store.selectDetailTab('shipping')">ДОСТАВКА</button>
+          </nav>
         </div>
       </div>
-    </article>
+      @if (store.detailSheetOpen()) {
+        <div class="zvezda-details-sheet">
+          @switch (store.activeDetailTab()) {
+            @case ('notes') {
+              <p><strong>Верх:</strong> {{ store.flaconNotesPyramid().topDesc }}</p>
+              <p><strong>Сердце:</strong> {{ store.flaconNotesPyramid().heartDesc }}</p>
+              <p><strong>База:</strong> {{ store.flaconNotesPyramid().baseDesc }}</p>
+            }
+            @case ('ingredients') { <p>{{ store.flaconIngredients().items.join(', ') }}</p> }
+            @case ('shipping') { <p>Доставка до 5 рабочих дней. Возврат: <a href="mailto:Zvezda&#64;zvezda.ru">Zvezda&#64;zvezda.ru</a></p>}
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    @for (line of store.lines(); track line.id) {
+      @if (store.selectedLineId() === 'all' || store.selectedLineId() === line.id) {
+        <article class="zvezda-edition-hero" style="background-image: url('assets/Image/Главная11.jpeg')">
+          <div class="zvezda-edition-hero__scrim"></div>
+          <div class="zvezda-edition-hero__inner">
+            <div>
+              <span>КОЛЛЕКЦИЯ #0{{ line.order }} • ZVEZDA</span>
+              <h3>{{ store.getEditionTitle(line) }}</h3>
+            </div>
+            <div class="zvezda-edition-hero__bottom">
+              <div>
+                <p>{{ line.visualIdea }}</p>
+                <p>{{ line.scentMeaning }}</p>
+                <button type="button" class="zvezda-edition-hero__cta" (click)="store.openLineInCatalog(line.id)">ОТКРЫТЬ КОЛЛЕКЦИЮ ›</button>
+              </div>
+              @if (store.getLinePreviewItem(line.id); as item) {
+                <div class="zvezda-edition-card" (click)="store.openFlaconDetail(item.id)">
+                  <img [src]="item.image || 'assets/Image/z5.jpeg'" [alt]="item.name" class="zvezda-edition-card__img" />
+                  <div class="zvezda-edition-card__body">
+                    <div>
+                      <div>{{ item.name }}</div>
+                      <small>{{ item.scentProfile }}</small>
+                    </div>
+                    <div class="zvezda-edition-card__controls" (click)="$event.stopPropagation()">
+                      <button type="button" (click)="store.prevLinePreview(line.id)">‹</button>
+                      <span>{{ store.getLinePreviewIndex(line.id) + 1 }}/{{ store.getLineItemsCount(line.id) }}</span>
+                      <button type="button" (click)="store.nextLinePreview(line.id)">›</button>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    }
   }
-
-  <div class="collections-page__footer">
-    <a class="zvezda-rect-btn" routerLink="/catalog/flacons" (click)="store.setLine('all')">
-      Перейти в каталог
-    </a>
-  </div>
 </section>

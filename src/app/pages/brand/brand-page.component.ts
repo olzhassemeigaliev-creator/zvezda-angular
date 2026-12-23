@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ZvezdaStoreService } from '../../services/zvezda-store.service';
 
 @Component({
   selector: 'app-brand-page',
@@ -9,6 +8,4 @@ import { ZvezdaStoreService } from '../../services/zvezda-store.service';
   templateUrl: './brand-page.component.html',
   styleUrl: './brand-page.component.css',
 })
-export class BrandPageComponent {
-  readonly store = inject(ZvezdaStoreService);
-}
+export class BrandPageComponent {}

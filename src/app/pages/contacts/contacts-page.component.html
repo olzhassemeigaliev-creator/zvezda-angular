@@ -1,13 +1,10 @@
-<section class="home-page">
-  <div class="home-page__inner">
-    <p class="home-page__kicker">ZVEZDA • МОСКВА</p>
-    <h1 class="home-page__title">Высокая парфюмерия и объекты ZVEZDA</h1>
-    <p class="home-page__desc">
-      Выберите коллекцию или перейдите в каталог флаконов.
-    </p>
-    <div class="home-page__actions">
-      <a routerLink="/collections" class="zvezda-rect-btn">Коллекции</a>
-      <a routerLink="/catalog" class="zvezda-rect-btn">Каталог</a>
-    </div>
+<section class="zvezda-section">
+  <span class="zvezda-kicker">Контакты и каналы ZVEZDA</span>
+  <h2>Время зажигать свои миры. Твоя коллекция навсегда</h2>
+  <p>В личной коллекции сейчас позиций: <strong>{{ store.storage.count() }}</strong>.</p>
+  <div class="zvezda-hero-actions">
+    <a class="zvezda-btn-outline" routerLink="/">Москва</a>
+    <a class="zvezda-btn-outline" routerLink="/collections">Коллекции</a>
+    <a class="zvezda-btn-outline" routerLink="/catalog">Каталог</a>
   </div>
 </section>
