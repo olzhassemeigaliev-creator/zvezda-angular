@@ -1,0 +1,41 @@
+.music-button {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 9999;
+
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+
+  background: rgba(18, 20, 28, 0.92);
+  color: #ffffff;
+
+  font-size: 30px;
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+  transition: 0.3s ease;
+}
+
+.music-button:hover {
+  transform: scale(1.1);
+  border-color: #2563eb;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+}
+
+.music-button.playing {
+  color: #60a5fa;
+  border-color: #2563eb;
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.35);
+}
+
+.music-button span {
+  line-height: 1;
+}
