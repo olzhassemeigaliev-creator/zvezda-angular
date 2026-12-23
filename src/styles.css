@@ -1,125 +1,124 @@
-/* =========================================================
-   ЗОЛОТОЙ СКРОЛЛБАР ZVEZDA (Chrome, Edge, Safari)
-   ========================================================= */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+/* Базовые токены ZVEZDA */
+:root {
+  --z-font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --z-font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --z-font-ui: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --z-gold-border: #d4af37;
+  --z-surface-soft: #fffdf7;
+  --z-gold-grad-text: linear-gradient(
+    115deg,
+    #5c3d02 0%,
+    #7a5404 18%,
+    #c9961a 42%,
+    #f5d061 52%,
+    #fffbe0 58%,
+    #c9961a 78%,
+    #5c3d02 100%
+  );
+  --z-gold-grad-active: linear-gradient(135deg, #2b1f05 0%, #4a3508 55%, #5c3d02 100%);
+  --z-gold-active-text: #fde68a;
 }
 
-/* Фон дорожки скроллбара */
-::-webkit-scrollbar-track {
-  background: #fffdf7;
-  border-left: 1px solid rgba(212, 175, 55, 0.25);
+@keyframes goldShine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-/* Сам ползунок */
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #f3e08a 0%, #d4af37 50%, #b8860b 100%);
-  border-radius: 6px;
-  border: 2px solid #fffdf7;
+@keyframes zvezdaGoldFlowAll {
+  0% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
-/* Ползунок при наведении */
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #d4af37 0%, #b8860b 100%);
+@keyframes zvezdaGoldFlowSlow {
+  0% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
-/* =========================================================
-   ДЛЯ FIREFOX
-   ========================================================= */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #d4af37 #fffdf7;
-}
-/* Убираем золотой скроллбар на странице и в оверлеях ZVEZDA */
-html,
-body,
-.zvezda-page-shell,
-.zvezda-page,
-.zvezda-menu-backdrop,
-.zvezda-menu-drawer,
-.zvezda-menu-drawer--light,
-.zvezda-cart-backdrop,
-.zvezda-cart-drawer,
-.zvezda-cart-drawer--light {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
+/* Принудительный шрифт как в конце старого CSS */
+html, body, app-root, app-root * {
+  box-sizing: border-box;
+  font-family: var(--z-font-body);
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-.zvezda-page-shell::-webkit-scrollbar,
-.zvezda-page::-webkit-scrollbar,
-.zvezda-menu-backdrop::-webkit-scrollbar,
-.zvezda-menu-drawer::-webkit-scrollbar,
-.zvezda-menu-drawer--light::-webkit-scrollbar,
-.zvezda-cart-backdrop::-webkit-scrollbar,
-.zvezda-cart-drawer::-webkit-scrollbar,
-.zvezda-cart-drawer--light::-webkit-scrollbar {
-  width: 0 !important;
-  height: 0 !important;
-  display: none !important;
-  background: transparent !important;
+h1, h2, h3, .zvezda-nav-brand {
+  font-family: var(--z-font-display);
 }
 
-.zvezda-footer-dark__input-row input::placeholder {
-  color: #b8891e !important;
-  -webkit-text-fill-color: #b8891e !important;
-  opacity: 1 !important;
-}
-/* =========================================================
-   ЗОЛОТАЯ СЕРЕДИНА ШРИФТА МИНИ-КАРТОЧКИ (БЕЗ РАЗДУВАНИЯ БЛОКА)
-   ========================================================= */
-.zvezda-edition-card__name,
-.zvezda-gzhel-mini-card__name {
-  font-size: 20px !important;
-  line-height: 1.2 !important;
-  letter-spacing: 0.05em !important;
+small, .zvezda-kicker, .zvezda-badge {
+  font-family: var(--z-font-ui);
 }
 
-.zvezda-edition-card__notes,
-.zvezda-gzhel-mini-card__notes {
-  font-size: 16px !important;
-  line-height: 1.35 !important;
-}
-/* =========================================================
-   ЗОЛОТОЙ ЧЕКБОКС «УПАКОВАТЬ В ПОДАРОК» (ГЛОБАЛЬНО)
-   ========================================================= */
-.zvezda-cart-giftwrap input[type="checkbox"],
-.zvezda-footer-dark__agree input[type="checkbox"] {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  width: 18px !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  flex: 0 0 18px !important;
-  border: 1.5px solid #b8891e !important;
-  border-radius: 3px !important;
-  background: #fffdf6 !important;
-  accent-color: #b8891e !important;
-  cursor: pointer !important;
-  display: inline-grid !important;
-  place-content: center !important;
-  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+/* Золотой перелив текста */
+.zvezda-gold-text,
+.zvezda-nav-links a,
+.zvezda-nav-links button,
+.zvezda-rect-btn,
+.zvezda-lang-btn:not(.is-active) {
+  background-image: var(--z-gold-grad-text);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: goldShine 5s ease-in-out infinite;
 }
 
-.zvezda-cart-giftwrap input[type="checkbox"]:hover,
-.zvezda-footer-dark__agree input[type="checkbox"]:hover {
-  border-color: #d4af37 !important;
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2) !important;
+/* Строгие квадраты 0px, рамка 1.5px и единый блок иконок 38x38 */
+.zvezda-rect-btn,
+.zvezda-icon-btn,
+.zvezda-note-btn,
+.zvezda-sandwich-btn,
+.zvezda-lang-switch,
+.zvezda-lang-btn {
+  border-radius: 0;
+  border: 1.5px solid var(--z-gold-border);
+  background-color: var(--z-surface-soft);
 }
 
-.zvezda-cart-giftwrap input[type="checkbox"]:checked,
-.zvezda-footer-dark__agree input[type="checkbox"]:checked {
-  background: linear-gradient(135deg, #fff3b0 0%, #d4af37 52%, #9e7214 100%) !important;
-  border-color: #9e7214 !important;
+.zvezda-icon-btn,
+.zvezda-note-btn,
+.zvezda-sandwich-btn {
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
 }
 
-.zvezda-cart-giftwrap input[type="checkbox"]:checked::before,
-.zvezda-footer-dark__agree input[type="checkbox"]:checked::before {
-  content: "✓" !important;
-  color: #2b1d02 !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
+/* Активные состояния: язык, фильтры, корзина */
+.zvezda-lang-btn.is-active,
+.zvezda-filters button.active,
+.zvezda-cart-checkout {
+  background-image: var(--z-gold-grad-active);
+  background-color: #2b1f05;
+  color: var(--z-gold-active-text);
+  -webkit-text-fill-color: var(--z-gold-active-text);
+  border-color: var(--z-gold-border);
+}
+
+/* Переключатель языка без хвостов и лесенок */
+.zvezda-lang-switch {
+  display: inline-grid;
+  grid-template-columns: 38px 38px;
+  width: 76px;
+  height: 38px;
+  overflow: hidden;
+}
+
+.zvezda-lang-btn {
+  width: 38px;
+  height: 100%;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

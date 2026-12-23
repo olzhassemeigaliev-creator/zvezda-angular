@@ -1,25 +1,16 @@
 import { Routes } from '@angular/router';
+import { HomePageComponent } from './pages/home/home-page.component';
+import { BrandPageComponent } from './pages/brand/brand-page.component';
+import { ContactsPageComponent } from './pages/contacts/contacts-page.component';
 
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('./pages/home/home-page.component').then((m) => m.HomePageComponent),
-  },
+  { path: '', component: HomePageComponent, pathMatch: 'full' },
+  { path: 'brand', component: BrandPageComponent },
   {
     path: 'catalog',
     loadChildren: () =>
       import('./pages/catalog/catalog.routes').then((m) => m.CATALOG_ROUTES),
   },
-  {
-    path: 'brand',
-    loadComponent: () =>
-      import('./pages/brand/brand-page.component').then((m) => m.BrandPageComponent),
-  },
-  {
-    path: 'contacts',
-    loadComponent: () =>
-      import('./pages/contacts/contacts-page.component').then((m) => m.ContactsPageComponent),
-  },
+  { path: 'contacts', component: ContactsPageComponent },
   { path: '**', redirectTo: '' },
 ];
